@@ -21,8 +21,9 @@ def turn(text, folder, system=None, session=None, images=(), read=(), write=(), 
            "--permission-mode", "dontAsk", "--permission-prompts", "none", "--tools", tools,
            "--allowedTools", *rules, "--disallowedTools", "Read(**/.env)", "Read(**/.env.*)"]
     cmd += ["--resume", session] if session else ["--system-prompt", system or "You help the authors of a research paper."]
+    safe_cwd = pathlib.Path(folder).resolve()
     start = time.time()
-    p = subprocess.run(cmd, input=text, capture_output=True, text=True, cwd=folder, timeout=timeout)
+    p = subprocess.run(cmd, input=text, capture_output=True, text=True, cwd=str(safe_cwd), timeout=timeout)
     if log:
         log.write_text(p.stdout + p.stderr)
     try:
