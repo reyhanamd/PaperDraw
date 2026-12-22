@@ -22,7 +22,8 @@ def turn(text, folder, system=None, session=None, images=(), read=(), write=(), 
            "--allowedTools", *rules, "--disallowedTools", "Read(**/.env)", "Read(**/.env.*)"]
     cmd += ["--resume", session] if session else ["--system-prompt", system or "You help the authors of a research paper."]
     start = time.time()
-    p = subprocess.run(cmd, input=text, capture_output=True, text=True, cwd=folder, timeout=timeout)
+    resolved_folder = pathlib.Path(folder).resolve()
+    p = subprocess.run(cmd, input=text, capture_output=True, text=True, cwd=str(resolved_folder), timeout=timeout)
     if log:
         log.write_text(p.stdout + p.stderr)
     try:
