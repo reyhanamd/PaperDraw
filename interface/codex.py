@@ -26,6 +26,10 @@ def permissions(read, write):
 
 
 def turn(text, folder, system=None, session=None, images=(), read=(), write=(), commands=(), helper=False, effort="high", timeout=2700, log=None):
+    if session:
+        import re
+        if not re.match(r'^[a-zA-Z0-9_-]+$', session):
+            raise ValueError("Invalid session format")
     if system:
         text = system + "\n\n" + text
     if images:
