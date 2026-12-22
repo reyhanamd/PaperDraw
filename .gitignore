@@ -3,3 +3,8 @@ __pycache__/
 .DS_Store
 
 interface/installed.py
+
+# Test artifacts and coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
